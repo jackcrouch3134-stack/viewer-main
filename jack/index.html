@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jack System v2.0 Generator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#020812;color:#d8ffe8;font-family:system-ui,Arial}
+header,footer{padding:16px}.logo{font-size:38px;font-weight:900;color:#8dff57;text-shadow:0 0 26px #00ff66}
+h1{margin:2px 0;color:#baffc9}h2{color:#7dff6a;margin:10px 0}
+main{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;padding:14px}
+.box{border:1px solid #00ffcc88;border-radius:16px;padding:16px;background:linear-gradient(160deg,#04192de8,#12062de8)}
+button{background:#062b1c;color:#8dff57;border:1px solid #00ff88;border-radius:10px;padding:12px;font-weight:800;cursor:pointer;width:100%}
+button.sel,button:active{background:#00ff88;color:#000;transform:scale(.97)}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bar{height:12px;background:#101827;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff004c,#ffee00,#00ff66,#00ccff,#aa00ff)}
+.bigExp{font-size:48px;font-weight:900;color:#8dff57}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid #00ffcc55;padding:6px;text-align:left}
+th{background:#062b1c;color:#8dff57}
+input,select{width:100%;background:#020812;color:#8dff57;border:1px solid #00ffcc66;border-radius:6px;padding:7px;font-weight:700}
+pre{white-space:pre-wrap;font-size:11px;color:#9fffd0;max-height:220px;overflow:auto}
+
+/* 3D GENERATOR STAGE */
+.stage{perspective:900px;height:430px;position:relative;overflow:hidden;border:2px solid #00ffcc;border-radius:16px;
+background:radial-gradient(circle at 50% 35%,#00ffcc44,transparent 45%),linear-gradient(#04192d,#12062d)}
+.floor{position:absolute;left:-20%;right:-20%;bottom:-40px;height:190px;transform:rotateX(68deg);
+background:repeating-linear-gradient(0deg,#00ffcc55 0 2px,transparent 2px 34px),
+repeating-linear-gradient(90deg,#00ffcc55 0 2px,transparent 2px 34px)}
+.card3d{position:absolute;left:50%;top:42%;width:62%;transform-style:preserve-3d;
+transform:translate(-50%,-50%) rotateY(-18deg) rotateX(4deg);transition:transform .35s}
+.card3d img{width:100%;display:block;border-radius:14px;border:2px solid #00ffcc;box-shadow:0 25px 50px #000,0 0 35px #00ffcc}
+.shadow{position:absolute;left:50%;bottom:52px;width:55%;height:34px;transform:translateX(-50%);
+background:radial-gradient(ellipse,#000c,transparent 70%);border-radius:50%}
+.ring{position:absolute;left:50%;bottom:58px;width:68%;height:54px;transform:translateX(-50%) rotateX(68deg);
+border:3px solid #8dff57;border-radius:50%;box-shadow:0 0 24px #00ff66;animation:pulse 1.6s infinite}
+.pos{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:#8dff57}
+@keyframes pulse{50%{transform:translateX(-50%) rotateX(68deg) scale(1.08)}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#062b1c;border:1px solid #00ff88;
+color:#8dff57;padding:13px 18px;border-radius:99px;font-weight:900;display:none;z-index:9}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style></head><body>
+
+<header><div class="logo">JACK SYSTEM FILE 🍐</div><h1>GENERATOR v2.0 • 3D</h1>
+<div>PEARO QUESTS • Follow the light!</div></header>
+
+<main>
+<section class="box">
+<div class="stage" id="stage">
+<div class="pos"><span id="posText">X 3.17 • Y 7.42 • NW</span><span>GEN-05 👁️</span></div>
+<div class="floor"></div><div class="shadow"></div><div class="ring"></div>
+<div class="card3d" id="card3d"><img src="received_1604267095080499.jpeg" alt="Jack 3D"></div>
+</div>
+<h2>JACK • GENERATOR POSITION</h2><div id="jackState"></div>
+<label>Rotate Y <input type="range" min="-60" max="60" value="-18" oninput="rotateJack(this.value)"></label>
+<label>Move X <input type="range" min="20" max="80" value="50" oninput="moveJack(this.value)"></label>
+<div class="tools" id="tools"></div>
+<div id="screen"><h2>Select a button</h2>Next system opens here.</div>
+</section>
+
+<section class="box">
+<h2>INPUT • SPREADSHEET</h2>
+<table><tr><th>Cell</th><th>Field</th><th>Value</th></tr>
+<tr><td>A1</td><td>Name</td><td><input id="f_name" value="JACK"></td></tr>
+<tr><td>A2</td><td>Level</td><td><input id="f_level" type="number" value="4"></td></tr>
+<tr><td>A3</td><td>EXP</td><td><input id="f_exp" type="number" value="1250"></td></tr>
+<tr><td>A4</td><td>EXP Next</td><td><input id="f_next" type="number" value="2000"></td></tr>
+<tr><td>A5</td><td>Zone</td><td><input id="f_zone" value="OLD CAVE • ZONE 03"></td></tr>
+<tr><td>A6</td><td>Lat / X</td><td><input id="f_lat" type="number" step="0.01" value="3.17"></td></tr>
+<tr><td>A7</td><td>Lon / Y</td><td><input id="f_lon" type="number" step="0.01" value="7.42"></td></tr>
+<tr><td>A8</td><td>Heading</td><td><select id="f_head"><option>NW</option><option>N</option><option>NE</option><option>E</option><option>SE</option><option>S</option><option>SW</option><option>W</option></select></td></tr>
+<tr><td>A9</td><td>Impact %</td><td><input id="f_impact" type="number" value="52"></td></tr>
+</table>
+<h2>STATS SHEET</h2><table id="statSheet"></table>
+<br><button onclick="applySheet()">▶ APPLY SPREADSHEET TO JACK</button>
+</section>
+
+<section class="box">
+<h2>LIFE EXP 🍐</h2><div class="bigExp" id="expGain">+1250 EXP</div>
+<div id="levelText" style="font-size:30px;font-weight:900;color:#ffee00"></div>
+<div class="bar"><i id="expBar"></i></div><div id="expDetail"></div>
+<div>Quest +250 • Group +400 • Deity +600 = <b>1250</b></div>
+
+<h2>SERIAL SYSTEMS</h2>
+<table><tr><th>System</th><th>Serial</th><th></th></tr>
+<tr><td>🧠 MEMORY</td><td id="serMem">-</td><td><button onclick="genSerial('MEM')">GEN</button></td></tr>
+<tr><td>🌙 DREAM</td><td id="serDream">-</td><td><button onclick="genSerial('DREAM')">GEN</button></td></tr>
+<tr><td>💭 THOUGHT</td><td id="serThought">-</td><td><button onclick="genSerial('THOUGHT')">GEN</button></td></tr>
+</table>
+<input id="note" placeholder="Type memory / dream / thought here">
+<br><br><button onclick="saveNote()">SAVE NOTE + SERIAL</button>
+
+<h2>NEXT MOVEMENT • LOGISTICS</h2>
+<div id="nextMove">Generate a serial, then move.</div>
+<div class="tools" style="grid-template-columns:repeat(3,1fr)">
+<button onclick="moveDir('NW')">↖ NW</button><button onclick="moveDir('N')">↑ N</button><button onclick="moveDir('NE')">↗ NE</button>
+<button onclick="moveDir('W')">← W</button><button onclick="moveDir('STAY')">● STAY</button><button onclick="moveDir('E')">→ E</button>
+<button onclick="moveDir('SW')">↙ SW</button><button onclick="moveDir('S')">↓ S</button><button onclick="moveDir('SE')">↘ SE</button>
+</div>
+<h2>MOVEMENT LOG</h2><pre id="log"></pre>
+<button onclick="resetAll()">RESET v2.0</button>
+</section>
+</main>
+<footer><b>STARTER GUY v2.0 GENERATOR</b> • PEAR • KEY • GO 🍐🔑</footer>
+<div id="toast"></div>
+
+<script>
+var SCREENS={
+LOCATE:["🧭","LOCATE","Generator position locked to Jack. X/Y from spreadsheet.",10],
+PING:["📍","PING","Signal 97 sent. Group echoes +52%.",15],
+PATH:["👣","PATH","🍐 YOU → ● → ● → 🟣 JACK",10],
+CANDLE:["🕯️","CANDLE","Lit ✓ Follow the light to next movement.",20],
+ZOOM:["🗺️","ZOOM","Mission 05 map open, in progress.",10],
+TOKEN:["🍐","TOKEN","Pear token +1 collected.",25],
+KEY:["🔑","KEY","Key +1.

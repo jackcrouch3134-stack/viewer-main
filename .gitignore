@@ -25,3 +25,4 @@ venv/
 .vscode/
 *.swp
 *.swo
+nnode_modules/'n.venv/'n__pycache--/
