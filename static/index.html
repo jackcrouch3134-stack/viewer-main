@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earth-Aware</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/earth.css">
+</head>
+<body>
+  <div id="globe"></div>
+  <div class="vignette"></div>
+
+  <header class="brand">
+    <h1>Earth<span>-Aware</span></h1>
+    <p>Live planet. Real data. <b id="utc">--:--:--</b> UTC</p>
+  </header>
+
+  <div class="agents">
+    <div class="card be"><i>Backend AI</i><b id="compilationCount">0</b><small>live pulls <span id="updateCount">0</span> · v<span id="versionDisplay">2</span></small></div>
+    <div class="card fe"><i>Frontend AI</i><b id="zoomEvents">0</b><small>view moves · zoom <span id="zoomLevel">1.00</span>x</small></div>
+    <div class="card ui"><i>UI Agent</i><b id="gestureCount">0</b><small>interactions · alerts <span id="alertCount">0</span></small></div>
+  </div>
+
+  <aside class="left">
+    <section class="card story" id="story">
+      <i id="chapTag">Story</i>
+      <b id="chapTitle">The Long Silence</b>
+      <small id="chapGoal"></small>
+      <div class="pips" id="pips"></div>
+      <div class="story-actions">
+        <button class="btn small primary" id="showMe" title="Fly to what this chapter asks for">Show me</button>
+        <button class="btn small" id="recap">Replay scene</button>
+        <button class="btn small ghost" id="restart">Restart story</button>
+      </div>
+    </section>
+  </aside>
+
+  <aside class="side">
+    <section class="panel">
+      <h2>Atmosphere <small>click a layer to fly there</small></h2>
+      <div id="layers" class="layers"></div>
+    </section>
+    <section class="panel">
+      <h2>Live feeds</h2>
+      <div class="chips" id="feeds">
+        <button class="chip" data-feed="iss"><span class="dot iss"></span>ISS <em id="n-iss">-</em></button>
+        <button class="chip" data-feed="quakes"><span class="dot quake"></span>Quakes <em id="n-quakes">-</em></button>
+        <button class="chip" data-feed="cartoon"><span class="dot" style="background:#9fe8ff"></span>Cartoon animals</button>
+        <button class="chip" data-feed="sightings"><span class="dot sight"></span>Wildlife <em id="n-sightings">-</em></button>
+      </div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <section class="panel" id="sourcesPanel">
+      <h2>Where the data comes from</h2>
+      <div id="sources" class="hint">Loading...</div>
+    </section>
+    <section class="panel" id="inspector">
+      <h2>Inspector</h2>
+      <div id="inspect"><p class="hint">Click anywhere on the planet, a quake, an animal sighting or the space station.</p></div>
+    </section>
+  </aside>
+
+  <div class="dock">
+    <button class="btn" id="zoomIn">Zoom +</button>
+    <button class="btn" id="zoomOut">Zoom -</button>
+    <button class="btn" id="rotBtn">Pause spin</button>
+    <button class="btn" id="followIss">Follow ISS</button>
+    <button class="btn" id="autoBtn" title="Let Jack explore and play the story on his own">Autopilot</button>
+    <button class="btn" id="arBtn">AR room</button>
+    <button class="btn" id="gpsBtn">Lock GPS</button>
+    <button class="btn" id="chatBtn">Talk to Earth</button>
+    <button class="btn" id="benchBtn">Workbench</button>
+    <button class="btn ghost" id="resetAll">Reset</button>
+  </div>
+
+  <div class="guide" id="guide">
+    <div class="bubble" id="bubble"><p id="say">Hi, I'm Jack. Tap the planet and I'll tell you what's happening there right now.</p></div>
+    <svg class="avatar" viewBox="0 0 240 300" aria-label="Jack, your guide">
+      <defs>
+        <linearGradient id="ghostBody" gradientUnits="userSpaceOnUse" x1="0" y1="52" x2="0" y2="272"><stop offset="0" stop-color="#e6f6ff"/><stop offset=".45" stop-color="#9fd8ff"/><stop offset="1" stop-color="#5a9fe8"/></linearGradient>
+        <radialGradient id="ghostGlow"><stop offset="0" stop-color="#cfeeff" stop-opacity=".8"/><stop offset=".55" stop-color="#8fd3ff" stop-opacity=".28"/><stop offset="1" stop-color="#8fd3ff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle class="glow" cx="120" cy="150" r="128" fill="url(#ghostGlow)"/>
+      <ellipse class="ghost-shadow" cx="120" cy="287" rx="66" ry="9" fill="#0b1f4a"/>
+      <path class="spark" style="animation-delay:0s" d="M34 58 Q36 68 46 70 Q36 72 34 82 Q32 72 22 70 Q32 68 34 58 Z" fill="#ffffff"/>
+      <path class="spark" style="animation-delay:-1.1s" d="M208 41 Q209.5 48.5 217 50 Q209.5 51.5 208 59 Q206.5 51.5 199 50 Q206.5 48.5 208 41 Z" fill="#ffffff"/>
+      <path class="spark" style="animation-delay:-1.8s" d="M214 186 Q215.7 194.3 224 196 Q215.7 197.7 214 206 Q212.3 197.7 204 196 Q212.3 194.3 214 186 Z" fill="#ffffff"/>
+      <g class="float">
+        <g class="breathe">
+          <g class="arm-l"><path d="M62 164 Q34 150 22 170 Q16 184 30 188 Q46 190 66 182 Z" fill="url(#ghostBody)"/></g>
+          <g class="arm-r"><path d="M178 164 Q206 150 218 170 Q224 184 210 188 Q194 190 174 182 Z" fill="url(#ghostBody)"/></g>
+          <path d="M52 150 C52 88 82 52 120 52 C158 52 188 88 188 150 L188 252 Q170 284 152 252 Q135 284 120 252 Q103 284 88 252 Q70 284 52 252 Z" fill="url(#ghostBody)"/>
+          <path d="M72 116 C72 92 88 74 108 70" stroke="#ffffff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".7"/>
+          <g class="blink">
+            <ellipse cx="96" cy="130" rx="10" ry="14" fill="#16336b"/><ellipse cx="144" cy="130" rx="10" ry="14" fill="#16336b"/>
+            <circle cx="99.5" cy="124" r="4" fill="#ffffff"/><circle cx="147.5" cy="124" r="4" fill="#ffffff"/>
+            <circle cx="93" cy="136" r="1.8" fill="#ffffff" opacity=".8"/><circle cx="141" cy="136" r="1.8" fill="#ffffff" opacity=".8"/>
+          </g>
+          <path id="browL" d="M80 112 Q96 104 110 112" stroke="#2c5c9c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path id="browR" d="M132 112 Q146 104 162 112" stroke="#2c5c9c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="78" cy="152" rx="10" ry="6" fill="#ff9fc1" opacity=".5"/><ellipse cx="162" cy="152" rx="10" ry="6" fill="#ff9fc1" opacity=".5"/>
+          <path id="mouth" d="M104 158 Q121 172 138 158" stroke="#2c5c9c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="gaia" id="gaia">
+    <div class="gbubble" id="gbubble" hidden><p id="gline"></p><small id="gwhy"></small></div>
+    <div class="mini" id="mini" title="Earth, the planet. Tap to chat, drag to move me.">
+      <div class="mini-globe" id="miniMap"></div>
+      <div class="rider" id="rider"><svg viewBox="0 0 40 44" class="rider-svg" aria-hidden="true"><path d="M6 22 C6 11 12 4 20 4 C28 4 34 11 34 22 L34 36 Q31 40 28 36 Q25 40 22 36 Q19 40 16 36 Q13 40 10 36 Q7 40 6 36 Z" fill="#9fd8ff" stroke="#2c5c9c" stroke-width="1.2" stroke-linejoin="round"/><path d="M11 15 Q12 9 17 8" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/><ellipse cx="15" cy="20" rx="2.6" ry="3.4" fill="#16336b"/><ellipse cx="25" cy="20" rx="2.6" ry="3.4" fill="#16336b"/><circle cx="15.8" cy="18.6" r=".9" fill="#ffffff"/><circle cx="25.8" cy="18.6" r=".9" fill="#ffffff"/><circle cx="11" cy="26" r="1.8" fill="#ff9fc1" opacity=".6"/><circle cx="29" cy="26" r="1.8" fill="#ff9fc1" opacity=".6"/><path d="M16 28 Q20 31 24 28" stroke="#16336b" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg></div>
+      <svg viewBox="0 0 100 100" class="gface">
+        <g class="gblink"><circle cx="28" cy="20" r="4" fill="#fff"/><circle cx="72" cy="20" r="4" fill="#fff"/>
+        <circle cx="28.6" cy="20.6" r="2.2" fill="#1b2a52"/><circle cx="72.6" cy="20.6" r="2.2" fill="#1b2a52"/></g>
+        <path id="gmouth" d="M44 12 Q50 17 56 12" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="gctl">
+      <button class="gk" data-k="left" aria-label="Drive left">&#9664;</button>
+      <button class="gk" data-k="up" aria-label="Drive up">&#9650;</button>
+      <button class="gk" data-k="down" aria-label="Drive down">&#9660;</button>
+      <button class="gk" data-k="right" aria-label="Drive right">&#9654;</button>
+    </div>
+    <button class="gdrv" id="gdrv" title="Who is driving the little rider">Driver: <b id="gdrvName">Earth</b></button>
+    <span class="gname">Earth <em id="gcoord"></em></span>
+  </div>
+
+  <div class="chat" id="chat" hidden>
+    <div class="chat-head"><div><b>Earth</b> <small id="awName">Dormant</small></div><button class="btn small" id="chatClose">Close</button></div>
+    <div class="aw"><span id="awBar"></span></div>
+    <div class="chat-log" id="chatLog"></div>
+    <form class="chat-form" id="chatForm"><input id="chatInput" autocomplete="off" maxlength="300" placeholder="Ask the Earth anything it can sense..."><button class="btn primary small">Send</button></form>
+  </div>
+
+  <div class="ar" id="ar" hidden>
+    <video id="arVideo" playsinline muted autoplay></video>
+    <div class="ar-mira" id="arMira"></div>
+    <div class="ar-hud">
+      <span class="gpschip" id="arGps">GPS: off</span>
+      <span class="gpschip" id="arOrient">Orientation: off</span>
+    </div>
+    <p class="ar-hint" id="arHint">Point at your floor and tap to stand Jack there. Turn around: he stays put.</p>
+    <div class="ar-bar">
+      <button class="btn small" id="arSmaller">Smaller</button>
+      <button class="btn small" id="arBigger">Bigger</button>
+      <button class="btn small" id="arRecenter">Re-place</button>
+      <button class="btn small ghost" id="arClose">Exit AR</button>
+    </div>
+  </div>
+
+  <div class="scene" id="scene" hidden>
+    <p class="scene-day" id="sceneDay"></p>
+    <h2 id="sceneTitle"></h2>
+    <p id="sceneText"></p>
+    <button class="btn primary" id="sceneNext">Continue</button>
+  </div>
+
+  <div class="bench" id="bench" hidden>
+    <div class="bench-head"><h2>Module workbench</h2><button class="btn small" id="benchClose">Close</button></div>
+    <p class="hint">Static analysis only: nothing you paste is ever executed. Compile registers the module, and its intent decides which atmospheric layer it observes.</p>
+    <textarea id="codeInput" rows="9" spellcheck="false"></textarea>
+    <div class="row">
+      <button class="btn" id="analyzeBtn">Analyze</button>
+      <button class="btn primary" id="compileBtn">Compile</button>
+      <button class="btn" id="interpretBtn">Interpret layer</button>
+    </div>
+    <div id="compilerStatus" class="status">Ready</div>
+    <h3>Activity</h3><div id="recentModules" class="activity"></div>
+  </div>
+
+  <script src="/static/vendor/globe.gl.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
